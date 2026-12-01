@@ -1,0 +1,757 @@
+/* ----------- 💫 JaKooLit / Wallust Dynamic ----------- */
+/* ----------- Half Moon — xdeccx Dynamic Edit ----------- */
+/* ----------- Wallpaper colors via Wallust -------------- */
+
+@import url("../wallust/colors-waybar.css");
+/* Cor do texto conforme luminosidade do wallpaper (gerado por
+   WaybarTextColor.sh; se o ficheiro não existir, usa w_text) */
+@import url("../wallust/colors-text.css");
+
+/* =========================================================
+   WALLUST COLOR MAPPING
+   ========================================================= */
+
+/*
+ * Principal:
+ *   @background = fundo
+ *   @foreground = texto claro
+ *
+ * Accents:
+ *   @color4 / @color6 / @color5
+ *
+ * A barra usa principalmente foreground/background.
+ * As cores do wallpaper aparecem apenas nos destaques.
+ */
+
+@define-color bg             @background;
+@define-color bg_alt         @color0;
+@define-color fg             @foreground;
+
+@define-color accent         @color4;
+@define-color accent2        @color6;
+@define-color accent3        @color5;
+
+@define-color muted          @color8;
+@define-color border-color   @color8;
+
+/* TEMA BRANCO FANTASMA (independente do wallust: wallpaper e resto
+   do sistema mantêm as cores dinâmicas, só a topbar é branca) */
+@define-color bg_t           alpha(@bg, 0.6);
+@define-color bg_alt_t       alpha(@bg_alt, 0.6);
+@define-color accent_t       alpha(@accent, 0.6);
+@define-color accent2_t      alpha(@accent2, 0.6);
+@define-color accent3_t      alpha(@accent3, 0.6);
+@define-color w_text         #1a1a1e;
+/* w_bg, w_alt, w_active, w_hover, w_border e bar_text vêm de
+   wallust/colors-text.css (gerado por modo: escuro/claro) */
+
+
+/* =========================================================
+   GLOBAL
+   ========================================================= */
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-weight: bold;
+    min-height: 0;
+    /* Compacto e responsivo: 12px lógicos cabem em 1280px e em 1080p */
+    font-size: 12px;
+    font-feature-settings: '"zero", "ss01", "ss02", "ss03", "ss04", "ss05", "cv31"';
+}
+
+
+/* =========================================================
+   WAYBAR
+   ========================================================= */
+
+window#waybar {
+    background-color: transparent;
+    border-bottom: 1px solid transparent;
+    border-radius: 0px;
+    color: @bar_text;
+}
+
+#waybar.empty,
+#waybar.tiled,
+#waybar.floating {
+    background-color: transparent;
+}
+
+window#waybar.empty,
+window#waybar.empty #window {
+    background-color: transparent;
+}
+
+
+/* =========================================================
+   WORKSPACES / TASKBAR
+   ========================================================= */
+
+#taskbar,
+#workspaces {
+    background: @w_bg;
+    margin: 3px;
+    padding: 0px 1px;
+    border-radius: 15px;
+    border: 1px solid @w_border;
+    font-style: normal;
+    color: @bar_text;
+}
+
+#taskbar button,
+#workspaces button {
+    padding: 0px 8px;
+    margin: 3px 2px;
+    /* Workspaces maiores: só aqui o texto cresce (resto fica a 12px) */
+    font-size: 13px;
+    border-radius: 15px;
+    border: 0px;
+
+    color: @bar_text;
+    background: @w_alt;
+
+    opacity: 0.65;
+
+    transition:
+        all 0.3s cubic-bezier(.55,-0.68,.48,1.682);
+}
+
+#taskbar button.active,
+#workspaces button.active {
+    padding: 0px 8px;
+    margin: 3px 2px;
+
+    border-radius: 15px;
+    border: 0px;
+
+    /* Destaque: accent sólido do wallpaper, texto escuro */
+    color: @bg;
+    background: @accent;
+
+    opacity: 1.0;
+    min-width: 44px;
+
+    transition:
+        all 0.3s cubic-bezier(.55,-0.68,.48,1.682);
+}
+
+#taskbar button:hover,
+#workspaces button:hover {
+    padding: 0px 8px;
+    margin: 3px 2px;
+    border-radius: 15px;
+
+    color: @bar_text;
+    background: @w_hover;
+
+    opacity: 0.9;
+
+    transition:
+        all 0.3s cubic-bezier(.55,-0.68,.48,1.682);
+}
+
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes gradient_horizontal {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes swiping {
+    0% {
+        background-position: 0% 200%;
+    }
+
+    100% {
+        background-position: 200% 200%;
+    }
+}
+
+@keyframes blink {
+    to {
+        color: @bar_text;
+        background: @w_active;
+    }
+}
+
+
+/* =========================================================
+   TOOLTIP
+   ========================================================= */
+
+tooltip {
+    background: @w_pill;
+    border: 1px solid @w_border;
+    border-radius: 10px;
+}
+
+tooltip label {
+    color: @bar_text;
+}
+
+
+/* =========================================================
+   WINDOW
+   ========================================================= */
+
+#window {
+    color: @bar_text;
+    background: @w_pill;
+
+    border-radius: 50px;
+    border: 1px solid @w_border;
+
+    margin: 3px;
+    padding: 1px 10px;
+}
+
+
+/* =========================================================
+   BASIC SYSTEM MODULES
+   ========================================================= */
+
+#clock,
+#cpu,
+#memory,
+#disk,
+#network,
+#bluetooth,
+#tray,
+#pulseaudio,
+#backlight,
+#battery,
+#mpris {
+    background: @w_pill;
+
+    border-radius: 50px;
+    border: 1px solid @w_border;
+
+    margin: 3px;
+    padding: 1px 10px;
+
+    color: @bar_text;
+}
+
+
+/* =========================================================
+   CPU
+   ========================================================= */
+
+#cpu {
+    color: @bar_text;
+}
+
+
+/* =========================================================
+   MEMORY
+   ========================================================= */
+
+#memory {
+    color: @bar_text;
+}
+
+
+/* =========================================================
+   DISK
+   ========================================================= */
+
+#disk {
+    color: @bar_text;
+}
+
+
+/* =========================================================
+   TEMPERATURE
+   ========================================================= */
+
+#temperature {
+    color: @bar_text;
+
+    background: @w_pill;
+
+    border-radius: 50px;
+    border: 1px solid @w_border;
+
+    margin: 3px;
+    padding: 1px 10px;
+}
+
+
+/* Temperature becomes accent only when critical */
+
+#temperature.critical {
+    color: @bar_text;
+    background: @w_active;
+}
+
+
+/* =========================================================
+   BATTERY
+   ========================================================= */
+
+#battery {
+    color: @bar_text;
+}
+
+#battery.charging {
+    color: @accent;
+}
+
+#battery.critical:not(.charging) {
+    color: @accent;
+
+    animation-name: blink;
+    animation-duration: 3.0s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+
+/* =========================================================
+   BLUETOOTH
+   ========================================================= */
+
+#bluetooth {
+    color: @bar_text;
+}
+
+
+/* =========================================================
+   NETWORK
+   ========================================================= */
+
+#network {
+    color: @bar_text;
+}
+
+
+/* =========================================================
+   AUDIO
+   ========================================================= */
+
+#pulseaudio {
+    color: @bar_text;
+}
+
+#pulseaudio.muted {
+    color: @muted;
+}
+
+
+/* =========================================================
+   BACKLIGHT
+   ========================================================= */
+
+#backlight {
+    color: @bar_text;
+}
+
+
+/* =========================================================
+   MPRIS / PLAYER
+   ========================================================= */
+
+#mpris,
+#custom-playerctl {
+    color: @bar_text;
+
+    background: @w_pill;
+
+    border-radius: 50px;
+    border: 1px solid @w_border;
+
+    margin: 3px;
+    padding: 1px 10px;
+}
+
+
+/* =========================================================
+   TRAY
+   ========================================================= */
+
+#tray {
+    color: @bar_text;
+}
+
+
+/* =========================================================
+   CUSTOM MODULES — GENERAL
+   ========================================================= */
+
+#custom-weather,
+#custom-hyprpicker,
+#custom-file_manager,
+#custom-tty,
+#custom-browser,
+#custom-settings,
+#custom-cycle_wall,
+#custom-hint,
+#custom-dot_update,
+#custom-hypridle,
+#custom-keyboard,
+#custom-light_dark,
+#custom-lock,
+#custom-menu,
+#custom-cava_mviz,
+#custom-power,
+#custom-reboot,
+#custom-quit,
+#custom-swaync,
+#custom-updater {
+    background: @w_pill;
+
+    border-radius: 50px;
+    border: 1px solid @w_border;
+
+    margin: 3px;
+
+    color: @bar_text;
+}
+
+
+/* =========================================================
+   WEATHER
+   ========================================================= */
+
+#custom-weather {
+    color: @bar_text;
+    padding: 1px 10px;
+}
+
+
+/* =========================================================
+   HYPRPICKER
+   ========================================================= */
+
+#custom-hyprpicker {
+    color: @bar_text;
+    padding: 1px 10px;
+}
+
+
+/* =========================================================
+   FILE MANAGER
+   ========================================================= */
+
+#custom-file_manager {
+    color: @bar_text;
+    padding: 1px 10px;
+}
+
+
+/* =========================================================
+   TERMINAL
+   ========================================================= */
+
+#custom-tty {
+    color: @bar_text;
+    padding: 1px 10px;
+}
+
+
+/* =========================================================
+   BROWSER
+   ========================================================= */
+
+#custom-browser {
+    color: @bar_text;
+    padding: 1px 10px;
+}
+
+
+/* =========================================================
+   SETTINGS
+   ========================================================= */
+
+#custom-settings {
+    color: @bar_text;
+    padding: 1px 10px;
+}
+
+
+/* =========================================================
+   WALLPAPER
+   ========================================================= */
+
+#custom-cycle_wall {
+    color: @bar_text;
+    padding: 1px 10px;
+}
+
+
+/* =========================================================
+   HINT
+   ========================================================= */
+
+#custom-hint {
+    color: @bar_text;
+    padding: 1px 10px;
+}
+
+
+/* =========================================================
+   UPDATE
+   ========================================================= */
+
+#custom-dot_update {
+    color: @bar_text;
+    padding: 1px 10px;
+}
+
+#custom-updater {
+    color: @bar_text;
+    padding: 1px 10px;
+}
+
+
+/* =========================================================
+   HYPRIDLE
+   ========================================================= */
+
+#custom-hypridle {
+    color: @bar_text;
+    padding: 1px 10px;
+}
+
+#custom-hypridle.notactive {
+    color: @accent;
+}
+
+
+/* =========================================================
+   KEYBOARD
+   ========================================================= */
+
+#custom-keyboard,
+#keyboard-state {
+    color: @bar_text;
+
+    background: @w_pill;
+
+    border-radius: 50px;
+    border: 1px solid @w_border;
+
+    margin: 3px;
+    padding: 1px 10px;
+}
+
+
+/* =========================================================
+   DARK / LIGHT
+   ========================================================= */
+
+#custom-light_dark {
+    color: @bar_text;
+    padding: 1px 10px;
+}
+
+
+/* =========================================================
+   NIGHT LIGHT
+   ========================================================= */
+
+
+/* =========================================================
+   LOCK
+   ========================================================= */
+
+#custom-lock {
+    color: @bar_text;
+    padding: 1px 10px;
+}
+
+
+/* =========================================================
+   SWAYNC
+   ========================================================= */
+
+#custom-swaync {
+    color: @bar_text;
+    padding: 1px 10px;
+}
+
+
+/* =========================================================
+   CAVA
+   ========================================================= */
+
+#custom-cava_mviz {
+    color: @accent;
+
+    padding: 1px 10px;
+}
+
+
+/* =========================================================
+   MENU
+   ========================================================= */
+
+#custom-menu {
+    color: @bar_text;
+
+    background: @w_pill;
+
+    border-radius: 0px 15px 50px 0px;
+    border: 1px solid @w_border;
+
+    margin: 3px 3px 3px 0px;
+
+    padding: 1px 10px;
+}
+
+
+/* Menu hover */
+
+#custom-menu:hover {
+    color: @accent;
+}
+
+
+/* =========================================================
+   POWER
+   ========================================================= */
+
+#custom-power {
+    color: @bar_text;
+
+    background: @w_pill;
+
+    border-radius: 15px 0px 0px 50px;
+    border: 1px solid @w_border;
+
+    margin: 3px 0px;
+
+    padding: 1px 5px 1px 10px;
+}
+
+
+/* =========================================================
+   REBOOT
+   ========================================================= */
+
+#custom-reboot {
+    color: @bar_text;
+    padding: 1px 10px;
+}
+
+#custom-reboot:hover {
+    color: @accent;
+}
+
+
+/* =========================================================
+   QUIT
+   ========================================================= */
+
+#custom-quit {
+    color: @bar_text;
+    padding: 1px 10px;
+}
+
+#custom-quit:hover {
+    color: @accent;
+}
+
+
+/* =========================================================
+   ACTIVE / IMPORTANT STATES
+   ========================================================= */
+
+#custom-file_manager:hover,
+#custom-tty:hover,
+#custom-browser:hover,
+#custom-settings:hover,
+#custom-cycle_wall:hover,
+#custom-hint:hover,
+#custom-dot_update:hover,
+#custom-keyboard:hover,
+#custom-light_dark:hover,
+#custom-swaync:hover,
+#custom-weather:hover {
+    color: @accent;
+}
+
+
+/* =========================================================
+   SLIDERS
+   ========================================================= */
+
+#backlight-slider slider,
+#pulseaudio-slider slider {
+    min-width: 0px;
+    min-height: 0px;
+
+    opacity: 0;
+
+    background-image: none;
+
+    border: none;
+
+    box-shadow: none;
+}
+
+#backlight-slider trough,
+#pulseaudio-slider trough {
+    min-width: 80px;
+    min-height: 5px;
+
+    border-radius: 5px;
+
+    background-color: @w_alt;
+}
+
+#backlight-slider highlight,
+#pulseaudio-slider highlight {
+    min-height: 10px;
+
+    border-radius: 5px;
+
+    background-color: @w_active;
+}
+
+
+/* =========================================================
+   WORKSPACE FOCUS / URGENT
+   ========================================================= */
+
+#workspaces button.focused {
+    color: @bar_text;
+}
+
+#workspaces button.urgent {
+    color: @bar_text;
+    background: @accent3_t;
+}
+
+
+/* =========================================================
+   GENERIC HOVER
+   ========================================================= */
+
+#clock:hover,
+#cpu:hover,
+#memory:hover,
+#disk:hover,
+#network:hover,
+#bluetooth:hover,
+#tray:hover,
+#pulseaudio:hover,
+#backlight:hover,
+#battery:hover,
+#mpris:hover,
+#custom-playerctl:hover {
+    color: @accent;
+}

@@ -1,0 +1,342 @@
+/* =========================================================
+   DOCK INFERIOR
+   WALLUST + FLUTUANTE + PINNED APPS
+   ========================================================= */
+
+@import url("wallust/colors-waybar.css");
+
+
+/* =========================================================
+   WALLUST COLORS
+   ========================================================= */
+
+@define-color bg             @background;
+@define-color fg             @foreground;
+
+@define-color accent         @color4;
+@define-color accent2        @color6;
+@define-color accent3        @color5;
+
+@define-color muted          @color8;
+@define-color border-color   @color4;
+
+
+/* =========================================================
+   GLOBAL
+   ========================================================= */
+
+* {
+    border: none;
+    border-radius: 0;
+
+    font-family: "JetBrains Mono", sans-serif;
+    font-weight: bold;
+
+    min-height: 0;
+}
+
+
+/* =========================================================
+   WAYBAR WINDOW
+   ========================================================= */
+
+window#waybar {
+    background: transparent;
+    color: @fg;
+}
+
+
+/* =========================================================
+   DOCK
+   ========================================================= */
+
+   .modules-center {
+       background: alpha(@bg, 0.60);
+
+       border: 2px solid alpha(@border-color, 0.85);
+
+       border-radius: 17px;
+
+       padding: 4px 10px;
+       margin-bottom: 10px;
+
+       box-shadow:
+           0 5px 18px rgba(0, 0, 0, 0.35),
+           0 0 20px alpha(@accent, 0.20),
+           inset 0 0 12px alpha(@accent, 0.05);
+
+       transition:
+           all 0.30s cubic-bezier(.55, -0.68, .48, 1.682);
+   }
+
+   .modules-center:hover {
+       border-color: alpha(@accent, 1.0);
+
+       box-shadow:
+           0 6px 20px rgba(0, 0, 0, 0.40),
+           0 0 24px alpha(@accent, 0.28),
+           inset 0 0 14px alpha(@accent, 0.07);
+   }
+
+/* =========================================================
+   TASKBAR
+   ========================================================= */
+
+#taskbar {
+    background: transparent;
+
+    color: @fg;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+/* =========================================================
+   APPS ABERTAS
+   ========================================================= */
+
+#taskbar button {
+    background: transparent;
+
+    color: @fg;
+
+    padding: 5px;
+    margin: 0 2px;
+
+    min-width: 32px;
+    min-height: 32px;
+
+    border-radius: 11px;
+
+    opacity: 0.78;
+
+    transition:
+        all 0.28s cubic-bezier(.55, -0.68, .48, 1.682);
+}
+
+
+/* =========================================================
+   APP ABERTA — HOVER
+   ========================================================= */
+
+#taskbar button:hover {
+    background: @accent;
+
+    color: @bg;
+
+    opacity: 1;
+
+    min-width: 38px;
+
+    padding-left: 8px;
+    padding-right: 8px;
+
+    border-radius: 13px;
+
+    box-shadow:
+        0 0 14px alpha(@accent, 0.35);
+
+    transition:
+        all 0.28s cubic-bezier(.55, -0.68, .48, 1.682);
+}
+
+
+/* =========================================================
+   APP ATIVA
+   ========================================================= */
+
+#taskbar button.active {
+    background: @accent;
+
+    color: @bg;
+
+    opacity: 1;
+
+    min-width: 38px;
+
+    border-radius: 13px;
+
+    box-shadow:
+        0 0 12px alpha(@accent, 0.25);
+
+    transition:
+        all 0.28s cubic-bezier(.55, -0.68, .48, 1.682);
+}
+
+
+/* =========================================================
+   APP ATIVA + HOVER
+   ========================================================= */
+
+#taskbar button.active:hover {
+    background: @accent2;
+
+    color: @bg;
+
+    box-shadow:
+        0 0 17px alpha(@accent2, 0.40);
+
+    transition:
+        all 0.22s cubic-bezier(.55, -0.68, .48, 1.682);
+}
+
+
+/* =========================================================
+   PINNED APPS
+   ========================================================= */
+
+#custom-floorp,
+#custom-terminal,
+#custom-steam,
+#custom-zed,
+#custom-spotify {
+
+    background: transparent;
+
+    color: @fg;
+
+    padding: 5px 8px;
+    margin: 0 1px;
+
+    min-width: 32px;
+    min-height: 32px;
+
+    border-radius: 11px;
+
+    opacity: 0.82;
+
+    transition:
+        all 0.28s cubic-bezier(.55, -0.68, .48, 1.682);
+}
+
+
+/* =========================================================
+   PINNED — HOVER
+   ========================================================= */
+
+#custom-floorp:hover,
+#custom-terminal:hover,
+#custom-steam:hover,
+#custom-zed:hover,
+#custom-spotify:hover {
+
+    background: @accent;
+
+    color: @bg;
+
+    min-width: 38px;
+
+    padding-left: 10px;
+    padding-right: 10px;
+
+    border-radius: 13px;
+
+    opacity: 1;
+
+    box-shadow:
+        0 0 14px alpha(@accent, 0.35);
+
+    transition:
+        all 0.28s cubic-bezier(.55, -0.68, .48, 1.682);
+}
+
+
+/* =========================================================
+   SEPARADOR
+   ========================================================= */
+
+#custom-separator {
+
+    color: @accent;
+
+    font-size: 22px;
+
+    padding: 0 5px;
+
+    margin: 0 3px;
+
+    opacity: 0.55;
+}
+
+
+/* =========================================================
+   URGENT
+   ========================================================= */
+
+#taskbar button.urgent {
+
+    background: @accent3;
+
+    color: @bg;
+
+    opacity: 1;
+
+    animation-name: urgent-pulse;
+    animation-duration: 1.5s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+}
+
+
+/* =========================================================
+   URGENT ANIMATION
+   ========================================================= */
+
+@keyframes urgent-pulse {
+
+    0% {
+        opacity: 0.65;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.65;
+    }
+}
+
+
+/* =========================================================
+   DOCK HOVER
+   ========================================================= */
+
+.modules-center:hover {
+
+    border-color: @accent;
+
+    box-shadow:
+        0 5px 18px rgba(0, 0, 0, 0.35),
+        0 0 15px alpha(@accent, 0.18);
+
+    transition:
+        all 0.30s cubic-bezier(.55, -0.68, .48, 1.682);
+}
+
+
+/* =========================================================
+   TOOLTIP
+   ========================================================= */
+
+tooltip {
+
+    background: @bg;
+
+    color: @fg;
+
+    border: 1px solid @accent;
+
+    border-radius: 10px;
+
+    padding: 5px 9px;
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.35);
+}
+
+
+tooltip label {
+    color: @fg;
+}

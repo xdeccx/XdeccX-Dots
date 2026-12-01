@@ -1,0 +1,8 @@
+/* gerado por WaybarTextColor.sh a cada wallpaper. Não editar. */
+@define-color bar_text #ffffff;
+@define-color w_bg alpha(#ffffff, 0.08);
+@define-color w_alt alpha(#ffffff, 0.05);
+@define-color w_active alpha(#ffffff, 0.20);
+@define-color w_hover alpha(#ffffff, 0.15);
+@define-color w_border alpha(#ffffff, 0.18);
+@define-color w_pill alpha(#ffffff, 0.13);

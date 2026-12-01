@@ -1,0 +1,23 @@
+# Runtime caches, logs, and local-only state
+*.log
+*.bak
+*.bak.*
+*.tmp
+.DS_Store
+*.qslog
+backups/
+.env
+*.tar.zst
+
+# Machine-local configs (generated from templates/)
+stow/hypr/.config/hypr/monitors.conf
+stow/hypr/.config/hypr/UserConfigs/01-UserDefaults.conf
+stow/waybar/.config/waybar/dock-config
+stow/hypr/.config/hypr/.initial_startup_done
+stow/hypr/.config/hypr/wallpaper_effects/.wallpaper_current
+stow/rofi/.config/rofi/.current_wallpaper
+
+# Build artifacts
+**/build/
+**/__pycache__/
+*.pyc

@@ -1,0 +1,13 @@
+/* ---- Glava setup xdeccx: overlay do relógio ---- */
+/* Herda TODO o estilo da barra principal (cores wallust, pills
+   translúcidas, tooltip com calendário): só #clock existe aqui,
+   o resto dos seletores não casa com nada. */
+@import url("style/xdeccx-style.css");
+
+/* A barra overlay é mais baixa que a principal e comprimia a pill;
+   tamanho explícito = igual às outras pills (fundo + borda incluídos) */
+#clock {
+    min-height: 20px;
+    padding: 2px 10px;
+    margin: 3px;
+}

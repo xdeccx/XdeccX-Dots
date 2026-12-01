@@ -1,0 +1,4 @@
+# Generic monitor configuration (auto-detected resolution, refresh rate, and scale)
+# Works for single laptops, desktops, and multi-monitor setups without hardcoding outputs.
+# Use nwg-displays or edit ~/.config/hypr/monitors.conf locally; updates will never overwrite it.
+monitor=,preferred,auto,auto

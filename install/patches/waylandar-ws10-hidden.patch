@@ -1,0 +1,36 @@
+--- a/frontend/widget.qml
++++ b/frontend/widget.qml
+@@ -1,5 +1,6 @@
+ import QtQuick
+ import Quickshell
++import Quickshell.Hyprland
+ import Quickshell.Io
+ import Quickshell.Wayland
+ import "components" as Components
+@@ -252,9 +253,17 @@
+         }
+     }
+ 
+-    PanelWindow {
+-        id: calendarWindow
+-        WlrLayershell.layer: WlrLayer.Bottom
++  // One window per monitor. The widget hides on WS10, where the dashboard lives.
++  Variants {
++    model: Quickshell.screens
++  PanelWindow {
++    id: calendarWindow
++    required property var modelData
++    screen: modelData
++    readonly property var hyprMon: Hyprland.monitorFor(modelData)
++    readonly property int activeWsId: (hyprMon && hyprMon.activeWorkspace) ? hyprMon.activeWorkspace.id : 0
++    visible: activeWsId !== 10
++    WlrLayershell.layer: WlrLayer.Bottom
+         
+         anchors {
+             top: true
+@@ -360,4 +369,5 @@
+             }
+         }
+     }
++    }
+ }

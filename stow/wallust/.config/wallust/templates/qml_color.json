@@ -1,0 +1,22 @@
+{
+    "windowBackground": "#0f0f15",
+    "primaryText": "#bac2de",
+    "layerBackground1": "{{color7}}",
+    "layerBackground2": "{{color6}}",
+    "layerBackground3": "#2D282E",
+    "surfaceText": "#EAE0E7",
+    "secondaryText": "#CFC3CD",
+    "borderPrimary": "{{color4}}",
+    "shadowColor": "#000000",
+    "accentPrimary": "{{color4}}",
+    "accentSecondary": "{{color6}}",
+    "selectionBackground": "{{color4}}",
+    "accentPrimaryText": "#FFFFFF",
+    "selectionText": "#F2DCF3",
+    "borderSecondary": "{{color5}}",
+    "foreground": "{{foreground}}",
+    "background": "{{background}}",
+    "color15": "{{color15}}",
+    "clockText": "{{foreground}}",
+    "clockShadow": "{{background}}"
+}

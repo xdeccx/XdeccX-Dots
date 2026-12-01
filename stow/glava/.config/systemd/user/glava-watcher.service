@@ -1,0 +1,25 @@
+[Unit]
+Description=Glava fullscreen watcher (única autoridade do ciclo de vida do Glava)
+After=graphical-session.target
+PartOf=graphical-session.target
+
+# Sem limite de arranques: com StartLimitInterval=10s/Burst=5 e
+# RestartSec=2, cinco crashes em 10s faziam o systemd DESATIVAR o serviço
+# para sempre (ActiveState=failed) — era o "às vezes não abre": o watcher
+# morria e nunca mais voltava. Agora o backoff vive no script (3 falhas ->
+# 60s), por isso um loop real consome ~1 arranque/minuto, não 0,5/s.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/bash %h/.config/hypr/scripts/GlavaFullscreenWatcher.sh
+Restart=always
+RestartSec=5
+
+# O watcher decide sozinho o DISPLAY (derivado de /tmp/.X11-unix) e o
+# HYPRLAND_INSTANCE_SIGNATURE (descoberto no XDG_RUNTIME_DIR), por isso
+# não depende do ambiente importado pelo Hyprland para funcionar.
+# display-manager.service não existe aqui: o XWayland nasce com o compositor.
+
+[Install]
+WantedBy=default.target

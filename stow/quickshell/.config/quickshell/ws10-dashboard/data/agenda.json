@@ -1,0 +1,26 @@
+[
+  {
+    "subject": "Project Planning",
+    "title": "Draft weekly roadmap",
+    "priority": "HIGH",
+    "due_date": "2026-12-04"
+  },
+  {
+    "subject": "Web Development",
+    "title": "Build responsive layout",
+    "priority": "MED",
+    "due_date": "2026-12-06"
+  },
+  {
+    "subject": "Algorithms",
+    "title": "Practice dynamic programming",
+    "priority": "MED",
+    "due_date": "2026-12-09"
+  },
+  {
+    "subject": "Operating Systems",
+    "title": "Review lab report",
+    "priority": "NORMAL",
+    "due_date": "2026-12-12"
+  }
+]

@@ -1,0 +1,30 @@
+/* ---- Glava setup xdeccx: barra overlay só-relógio ---- */
+/* Full-width transparente com UM módulo no centro: fica no centro
+   exato do ecrã por construção, imune à largura dos outros módulos.
+   exclusive:false (não reserva espaço) + passthrough:true (só a pill
+   apanha cliques, o resto atravessa para a barra principal). */
+{
+"include": [
+  "$HOME/.config/waybar/Modules",
+  ],
+"layer": "top",
+"exclusive": false,
+"passthrough": true,
+"position": "top",
+"spacing": 0,
+"fixed-center": false,
+"ipc": false,
+/* Negativa: cola o overlay na mesma faixa da barra principal
+   (non-exclusive ancorava abaixo da zona exclusiva dela) */
+"margin-top": -31,
+"margin-left": 3,
+"margin-right": 3,
+
+"modules-left": [
+	],
+"modules-center": [
+	"clock",
+	],
+"modules-right": [
+	],
+}

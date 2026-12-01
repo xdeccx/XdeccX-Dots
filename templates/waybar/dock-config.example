@@ -1,0 +1,102 @@
+{
+    "name": "dock_inferior",
+    "layer": "top",
+    "position": "bottom",
+
+    "exclusive": false,
+
+    "height": 64,
+    "spacing": 6,
+
+    "ipc": true,
+    "on-sigusr1": "hide",
+    "on-sigusr2": "show",
+
+    "modules-center": [
+        "custom/floorp",
+        "custom/terminal",
+        "custom/steam",
+        "custom/zed",
+        "custom/spotify"
+    ],
+
+
+    // =====================================================
+    // FLOORP
+    // =====================================================
+
+    "custom/floorp": {
+        "format": "󰈹",
+        "tooltip": true,
+        "tooltip-format": "Floorp",
+
+        "on-click": "flatpak run one.ablaze.floorp",
+        "on-click-middle": "flatpak kill one.ablaze.floorp"
+    },
+
+
+    // =====================================================
+    // TERMINAL — KITTY
+    // =====================================================
+
+    "custom/terminal": {
+        "format": "",
+        "tooltip": true,
+        "tooltip-format": "Terminal",
+
+        "on-click": "kitty",
+        "on-click-middle": "pkill -x kitty"
+    },
+
+
+    // =====================================================
+    // STEAM
+    // =====================================================
+
+    "custom/steam": {
+        "format": "",
+        "tooltip": true,
+        "tooltip-format": "Steam",
+
+        "on-click": "steam",
+        "on-click-middle": "pkill -x steam"
+    },
+
+
+    // =====================================================
+    // ZED
+    // =====================================================
+
+    "custom/zed": {
+        "format": "󰰮",
+        "tooltip": true,
+        "tooltip-format": "Zed",
+
+        "on-click": "zed",
+        "on-click-middle": "pkill -x zed"
+    },
+
+
+    // =====================================================
+    // SPOTIFY — FLATPAK (Flathub; snap não é default no Fedora)
+    // =====================================================
+
+    "custom/spotify": {
+        "format": "",
+        "tooltip": true,
+        "tooltip-format": "Spotify",
+
+        "on-click": "flatpak run com.spotify.Client",
+        "on-click-middle": "pkill -x spotify"
+    },
+
+
+    // =====================================================
+    // SEPARADOR
+    // =====================================================
+
+    "custom/separator": {
+        "format": "│",
+        "tooltip": false
+    }
+}

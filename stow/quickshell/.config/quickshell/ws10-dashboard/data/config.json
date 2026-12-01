@@ -1,0 +1,136 @@
+{
+  "weather": {
+    "card_title": "LONDON - ENVIRONMENT",
+    "city": "London",
+    "lat": 51.5074,
+    "lon": -0.1278,
+    "timezone": "Europe/London"
+  },
+  "agenda": {
+    "card_title": "AGENDA & DELIVERABLES",
+    "subtitle": "University / Work"
+  },
+  "cards": {
+    "lab_title": "LAB & HOMELAB STATUS",
+    "projects_title": "PROJECTS HUB & DEV BOARD",
+    "logs_title": "SYSTEM LOGS",
+    "toggles_title": "QUICK TOGGLES & AUTOMATION"
+  },
+  "projects": [
+    {
+      "key": "example_web",
+      "name": "Example Web App",
+      "path": "~/Projects/example-web",
+      "action_label": "Open Web",
+      "fallback_meta": "web • local",
+      "action_type": "web",
+      "url": "http://127.0.0.1:3000"
+    },
+    {
+      "key": "example_git",
+      "name": "Example Repository",
+      "path": "~/Projects/example-repo",
+      "action_label": "Terminal",
+      "fallback_meta": "git • local",
+      "action_type": "terminal"
+    },
+    {
+      "key": "example_godot",
+      "name": "Example Godot Game",
+      "path": "~/Projects/example-game",
+      "action_label": "Editor",
+      "fallback_meta": "Godot 4 • local",
+      "action_type": "godot",
+      "project_dir": "~/Projects/example-game/project"
+    },
+    {
+      "key": "example_logs",
+      "name": "Example Service",
+      "path": "~/Projects/example-service",
+      "action_label": "Logs",
+      "fallback_meta": "systemd • local",
+      "action_type": "logs",
+      "log_path": "~/Projects/example-service/service.log",
+      "systemd_user": ""
+    }
+  ],
+  "services": {
+    "tailscale": {
+      "label": "Tailscale VPN",
+      "enabled": true
+    },
+    "node": {
+      "label": "Remote Node",
+      "tailscale_name": "",
+      "host": "",
+      "ssh_user": "",
+      "ssh_port": 22
+    },
+    "web": {
+      "label": "Local Web Service",
+      "host": "127.0.0.1",
+      "port": 3000,
+      "systemd_user": ""
+    },
+    "process": {
+      "label": "Background Process",
+      "process_pattern": "",
+      "host": "",
+      "port": 0
+    },
+    "ollama": {
+      "label": "Ollama Local API",
+      "url": "http://127.0.0.1:11434",
+      "default_model": "local model"
+    },
+    "wol": {
+      "label": "Wake-on-LAN Trigger",
+      "mac": "",
+      "broadcast": "255.255.255.255",
+      "port": 9
+    }
+  },
+  "logs": {
+    "units": [],
+    "repos": [],
+    "files": []
+  },
+  "commands": {
+    "editor": "zed",
+    "terminal": "kitty",
+    "projects_root": "~/Projects",
+    "gamemode_script": "~/.config/hypr/scripts/GameMode.sh",
+    "screenshot_script": "~/.config/hypr/scripts/ScreenShot.sh --area",
+    "wifi_restart": "nmcli radio wifi off && sleep 1 && nmcli radio wifi on",
+    "godot": "godot"
+  },
+  "toggles": [
+    {
+      "label": "Game Mode",
+      "icon": "󰊴",
+      "action": "toggle_gamemode",
+      "state": "gamemode"
+    },
+    {
+      "label": "Restart Web Service",
+      "icon": "󰑓",
+      "action": "restart_service",
+      "service": "web"
+    },
+    {
+      "label": "SSH Terminal",
+      "icon": "󰣀",
+      "action": "ssh"
+    },
+    {
+      "label": "Restart Wi-Fi",
+      "icon": "󰖩",
+      "action": "restart_wifi"
+    },
+    {
+      "label": "Screenshot",
+      "icon": "󰹑",
+      "action": "screenshot"
+    }
+  ]
+}

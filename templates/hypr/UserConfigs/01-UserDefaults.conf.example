@@ -1,0 +1,12 @@
+# /* ---- 💫 https://github.com/JaKooLit 💫 ---- */  #
+# Local user defaults (generated on first install, preserved on updates)
+
+$edit = ${EDITOR:-nano}
+
+$term = __TERM__
+$files = __FILES__
+$browser = __BROWSER__
+$editor = __EDITOR__
+
+# Default Search Engine for ROFI Search (SUPER S)
+$Search_Engine = "https://www.google.com/search?q={}"

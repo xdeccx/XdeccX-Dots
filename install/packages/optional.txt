@@ -1,0 +1,9 @@
+# Optional module-to-package mapping (module:package_fedora:package_arch)
+glava:glava:glava
+glava:xorg-x11-server-Xwayland:xorg-xwayland
+cava:cava:cava
+fastfetch:fastfetch:fastfetch
+fastfetch:ImageMagick:imagemagick
+btop:btop:btop
+quickshell:quickshell:quickshell-git
+waybar:cava:cava
