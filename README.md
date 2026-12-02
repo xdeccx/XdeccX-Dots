@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/logo_dots.png" alt="Xdeccx Dots Logo" width="128" />
+<img src="assets/logo_dots.png" alt="Xdeccx Dots Logo" width="100%" />
 
 # Xdeccx Dots
 
