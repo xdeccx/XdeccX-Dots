@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/logo-256.png" alt="Xdeccx Dots Logo" width="128" />
+<img src="assets/logo_dots.png" alt="Xdeccx Dots Logo" width="128" />
 
 # Xdeccx Dots
 
@@ -91,7 +91,7 @@ A full-screen Quickshell surface on Hyprland workspace 10. It is shown only on w
 
 ### Full Desktop Preview (Personal Setup)
 
-![preview](assets/screenshots/desktop/preview.gif)
+[Watch the full desktop preview (MP4)](assets/screenshots/desktop/preview.mp4)
 
 > [!NOTE]
 > This preview was recorded on the author's personalized machine. The couple widget and the command-line (terminal) photo contain personal images of the author and his girlfriend. You can replace them with any images you like.
